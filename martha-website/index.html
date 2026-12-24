@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Martha Mengesha</title>
+<meta name="claude:search" content="A personal website for Martha Mengesha, a computer science student. The home page is a photo of a bedroom poster wall where tapping a poster opens a section.">
+<link href="https://fonts.googleapis.com/css2?family=Irish+Grover&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+<div class="wrap">
+<main>
+<h1>Martha's Room</h1>
+<div class="wall">
+<img src="room.jpg" width="1600" height="1067" alt="Posters and artwork on Martha's bedroom wall">
+<a class="spot" href="about.html" style="left:42.37%;top:4.78%;width:17.85%;height:27.00%"><span>About me</span></a>
+<a class="spot" href="experience.html" style="left:2.96%;top:5.00%;width:38.15%;height:26.33%"><span>Experience</span></a>
+<a class="spot" href="projects.html" style="left:25.56%;top:33.00%;width:20.74%;height:42.00%"><span>Projects</span></a>
+<a class="spot" href="leadership.html" style="left:32.00%;top:76.67%;width:11.70%;height:20.56%"><span>Leadership</span></a>
+<a class="spot" href="education.html" style="left:67.70%;top:62.78%;width:13.04%;height:25.00%"><span>Education</span></a>
+<a class="spot" href="contact.html" style="left:85.33%;top:72.56%;width:9.33%;height:10.00%"><span>Contact</span></a>
+</div>
+</main>
+</div>
+<script>
+(function(){
+if(!matchMedia('(min-width: 900px) and (hover: hover)').matches)return;
+try{if(sessionStorage.getItem('entered'))return}catch(e){}
+var d=document.createElement('button');
+d.type='button';d.className='door';
+d.setAttribute('aria-label',"Open the door to Martha's room");
+d.innerHTML='<span class="frame"><img src="room.jpg" alt=""><span class="leaf"><span class="sign">Martha\'s Room</span><span class="panel"></span><span class="panel"></span><span class="knob"></span></span></span><span class="cue">Click the door to come in</span>';
+var w=document.querySelector('.wrap');
+w.inert=true;document.body.appendChild(d);
+d.addEventListener('click',function(){
+try{sessionStorage.setItem('entered','1')}catch(e){}
+d.classList.add('go');
+setTimeout(function(){d.remove();w.inert=false},matchMedia('(prefers-reduced-motion: reduce)').matches?0:2000);
+});
+})();
+</script>
+</body>
+</html>
